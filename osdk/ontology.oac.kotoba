@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0143
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.camelidraisingoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0143")
+  (:iri-base "https://itonami.cloud/ns/camelid-raising-operations#")
+
+  (class :camelid-raising-operations/CamelidHerdRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:camelid-raising-operations/DomainGovernedArtifact])
+    (:primary-key :camelid-raising-operations/herdRecordId)
+    (:required [:camelid-raising-operations/herdRecordId :camelid-raising-operations/species :camelid-raising-operations/populationCount :camelid-raising-operations/averageWeightKg :camelid-raising-operations/fiberYieldKgPerYear :camelid-raising-operations/lastHealthCheckDate :camelid-raising-operations/isQuarantined])
+    (:invariant "populationCount must be >= 0 and averageWeightKg must be > 0; isQuarantined=true blocks new intake.")
+    (:meaning "Entity"))
+
+  (class :camelid-raising-operations/CamelidFacility
+    (:extends [:kotoba/Resource])
+    (:implements [:camelid-raising-operations/DomainGovernedArtifact])
+    (:primary-key :camelid-raising-operations/facilityId)
+    (:required [:camelid-raising-operations/facilityId :camelid-raising-operations/facilityName :camelid-raising-operations/capacity :camelid-raising-operations/currentOccupancy :camelid-raising-operations/lastInspectionDate :camelid-raising-operations/isOperational :camelid-raising-operations/herdRecordId])
+    (:invariant "currentOccupancy must not exceed capacity; isOperational=false prevents new assignments.")
+    (:meaning "Entity"))
+
+  (class :camelid-raising-operations/VeterinaryAppointment
+    (:extends [:kotoba/Resource])
+    (:implements [:camelid-raising-operations/DomainGovernedArtifact])
+    (:primary-key :camelid-raising-operations/appointmentId)
+    (:required [:camelid-raising-operations/appointmentId :camelid-raising-operations/scheduledDate :camelid-raising-operations/purpose :camelid-raising-operations/veterinarianName :camelid-raising-operations/isCompleted :camelid-raising-operations/costEstimateUsd :camelid-raising-operations/herdRecordId])
+    (:invariant "decidedAt is immutable once written; decisionType must be one of commit, escalate, hold.")
+    (:meaning "AuditLedgerEntry"))
+
+  (class :camelid-raising-operations/SupplyProcurement
+    (:extends [:kotoba/Resource])
+    (:implements [:camelid-raising-operations/DomainGovernedArtifact])
+    (:primary-key :camelid-raising-operations/procurementId)
+    (:required [:camelid-raising-operations/procurementId :camelid-raising-operations/itemDescription :camelid-raising-operations/quantity :camelid-raising-operations/unitCostUsd :camelid-raising-operations/orderDate :camelid-raising-operations/isFulfilled :camelid-raising-operations/facilityId])
+    (:invariant "completedAt is null while the phase is in progress; sequenceOrder is strictly monotonically increasing.")
+    (:meaning "WorkflowState"))
+
+  (class :camelid-raising-operations/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:camelid-raising-operations/DomainGovernedArtifact])
+    (:primary-key :camelid-raising-operations/decisionId)
+    (:required [:camelid-raising-operations/decisionId :camelid-raising-operations/decisionType :camelid-raising-operations/rationale :camelid-raising-operations/decidedAt :camelid-raising-operations/governorActorId :camelid-raising-operations/isEscalatedToHuman :camelid-raising-operations/herdRecordId])
+    (:invariant "quantity must be > 0; unitCostUsd must be > 0; isFulfilled cannot be set before orderDate.")
+    (:meaning "Entity"))
+
+  (class :camelid-raising-operations/HerdOperationPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:camelid-raising-operations/DomainGovernedArtifact])
+    (:primary-key :camelid-raising-operations/phaseId)
+    (:required [:camelid-raising-operations/phaseId :camelid-raising-operations/phaseName :camelid-raising-operations/startedAt :camelid-raising-operations/completedAt :camelid-raising-operations/isBlocking :camelid-raising-operations/sequenceOrder :camelid-raising-operations/decisionId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A phase in the camelid-raising operational workflow (advise, govern, phase-gate, commit/escalate/hold)."))
+
+  (relation :camelid-raising-operations/herdRecordHousedAtFacility
+    (:from :camelid-raising-operations/CamelidHerdRecord)
+    (:to :camelid-raising-operations/CamelidFacility)
+    (:foreign-key :camelid-raising-operations/herdRecordId))
+
+  (relation :camelid-raising-operations/herdRecordHasVeterinaryAppointment
+    (:from :camelid-raising-operations/CamelidHerdRecord)
+    (:to :camelid-raising-operations/VeterinaryAppointment)
+    (:foreign-key :camelid-raising-operations/herdRecordId))
+
+  (relation :camelid-raising-operations/facilityRequiresSupplyProcurement
+    (:from :camelid-raising-operations/CamelidFacility)
+    (:to :camelid-raising-operations/SupplyProcurement)
+    (:foreign-key :camelid-raising-operations/facilityId))
+
+  (relation :camelid-raising-operations/governorDecisionGovernsOperationPhase
+    (:from :camelid-raising-operations/GovernorDecision)
+    (:to :camelid-raising-operations/HerdOperationPhase)
+    (:foreign-key :camelid-raising-operations/decisionId))
+
+  (relation :camelid-raising-operations/herdRecordSubjectToGovernorDecision
+    (:from :camelid-raising-operations/CamelidHerdRecord)
+    (:to :camelid-raising-operations/GovernorDecision)
+    (:foreign-key :camelid-raising-operations/herdRecordId))
+
+  (action :camelid-raising-operations/log-herd-health-check
+    (:target :camelid-raising-operations/CamelidHerdRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new health check for a camelid herd, updating the lastHealthCheckDate and population metrics."))
+
+  (action :camelid-raising-operations/schedule-veterinary-visit
+    (:target :camelid-raising-operations/VeterinaryAppointment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new veterinary appointment linked to a herd record for vaccination, treatment, or routine inspection."))
+
+  (action :camelid-raising-operations/submit-supply-order
+    (:target :camelid-raising-operations/SupplyProcurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a new procurement order for feed, bedding, or medical supplies needed by a facility."))
+
+  (action :camelid-raising-operations/record-governor-decision
+    (:target :camelid-raising-operations/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new decision entry (commit, escalate, or hold) to the audit ledger for an operational action."))
+
+  (action :camelid-raising-operations/advance-operation-phase
+    (:target :camelid-raising-operations/HerdOperationPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks the current operation phase as completed and transitions to the next phase in the workflow."))
+
+)
