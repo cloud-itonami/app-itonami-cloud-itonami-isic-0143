@@ -1,5 +1,3 @@
-export { advanceOperationPhase } from './actions/advanceOperationPhase.js';
-export { logHerdHealthCheck } from './actions/logHerdHealthCheck.js';
-export { recordGovernorDecision } from './actions/recordGovernorDecision.js';
-export { scheduleVeterinaryVisit } from './actions/scheduleVeterinaryVisit.js';
-export { submitSupplyOrder } from './actions/submitSupplyOrder.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
