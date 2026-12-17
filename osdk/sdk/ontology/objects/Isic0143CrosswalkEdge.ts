@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CamelidHerdRecord } from './CamelidHerdRecord.js';
-import type { SupplyProcurement } from './SupplyProcurement.js';
+import type { Isic0143ConceptNode } from './Isic0143ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CamelidFacility {
+export namespace Isic0143CrosswalkEdge {
   export type PropertyKeys =
-    | 'capacity'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'currentOccupancy'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'facilityId'
-    | 'facilityName'
     | 'governanceStatus'
-    | 'herdRecordId'
-    | 'isOperational'
-    | 'lastInspectionDate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly facility: $SingleLinkAccessor<CamelidHerdRecord>;
-    readonly supplyProcurements: SupplyProcurement.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic0143ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Capacity'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacity: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,9 +58,9 @@ export namespace CamelidFacility {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentOccupancy'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly currentOccupancy: $PropType['integer'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -71,39 +76,39 @@ export namespace CamelidFacility {
     /**
      *   property status: active
      *
-     *   display name: 'FacilityId'
-     */
-    readonly facilityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'FacilityName'
-     */
-    readonly facilityName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HerdRecordId'
+     *   display name: 'MappingRelation'
      */
-    readonly herdRecordId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastInspectionDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace CamelidFacility {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CamelidFacility, CamelidFacility.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0143CrosswalkEdge, Isic0143CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CamelidFacility.Props = keyof CamelidFacility.Props,
-  > = $Osdk.Instance<CamelidFacility, OPTIONS, K>;
+    K extends keyof Isic0143CrosswalkEdge.Props = keyof Isic0143CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic0143CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CamelidFacility.Props = keyof CamelidFacility.Props,
+    K extends keyof Isic0143CrosswalkEdge.Props = keyof Isic0143CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CamelidFacility extends $ObjectTypeDefinition {
+export interface Isic0143CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CamelidFacility';
-  primaryKeyApiName: 'facilityId';
+  apiName: 'Isic0143CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CamelidFacility.ObjectSet;
-    props: CamelidFacility.Props;
-    linksType: CamelidFacility.Links;
-    strictProps: CamelidFacility.StrictProps;
-    requiredProps: 'facilityId';
-    apiName: 'CamelidFacility';
-    description: 'A physical facility (pen, pasture, barn) where camelids are housed or grazed.';
-    displayName: 'Camelid Facility';
+    objectSet: Isic0143CrosswalkEdge.ObjectSet;
+    props: Isic0143CrosswalkEdge.Props;
+    linksType: Isic0143CrosswalkEdge.Links;
+    strictProps: Isic0143CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic0143CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-0143 concepts to external registries.';
+    displayName: 'ISIC-0143 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,30 @@ export interface CamelidFacility extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      facility: $ObjectMetadata.Link<CamelidHerdRecord, false>;
-      supplyProcurements: $ObjectMetadata.Link<SupplyProcurement, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic0143ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'facilityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Capacity'
+       *   display name: 'CanonicalTargetId'
        */
-      capacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,9 +193,9 @@ export interface CamelidFacility extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentOccupancy'
+       *   display name: 'CrosswalkEdgeId'
        */
-      currentOccupancy: $PropertyDef<'integer', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +211,39 @@ export interface CamelidFacility extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FacilityId'
-       */
-      facilityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FacilityName'
-       */
-      facilityName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HerdRecordId'
+       *   display name: 'MappingRelation'
        */
-      herdRecordId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'OntologyVerificationState'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastInspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface CamelidFacility extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CamelidFacility';
+    rid: 'ri.Isic0143CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'facilityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CamelidFacility = {
+export const Isic0143CrosswalkEdge = {
   type: 'object',
-  apiName: 'CamelidFacility',
+  apiName: 'Isic0143CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'facilityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CamelidFacility',
+    rid: 'ri.Isic0143CrosswalkEdge',
   },
-} satisfies CamelidFacility & { internalDoNotUseMetadata: { rid: string } } as CamelidFacility;
+} satisfies Isic0143CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic0143CrosswalkEdge;

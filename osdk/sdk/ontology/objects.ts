@@ -1,6 +1,6 @@
-export { CamelidFacility } from './objects/CamelidFacility.js';
-export { CamelidHerdRecord } from './objects/CamelidHerdRecord.js';
-export { GovernorDecision } from './objects/GovernorDecision.js';
-export { HerdOperationPhase } from './objects/HerdOperationPhase.js';
-export { SupplyProcurement } from './objects/SupplyProcurement.js';
-export { VeterinaryAppointment } from './objects/VeterinaryAppointment.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic0143ConceptNode } from './objects/Isic0143ConceptNode.js';
+export { Isic0143CrosswalkEdge } from './objects/Isic0143CrosswalkEdge.js';
+export { Isic0143Receipt } from './objects/Isic0143Receipt.js';
+export { Isic0143SchemeEntry } from './objects/Isic0143SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
